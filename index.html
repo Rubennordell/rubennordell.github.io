@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruben Nordell — Product Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#080D1A;color:#F1F5F9;min-height:100vh}
+.pf-nav{background:rgba(8,13,26,0.95);border-bottom:1px solid rgba(255,255,255,0.07);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.pf-logo{font-size:16px;font-weight:900;color:#F8FAFC;letter-spacing:-0.5px;display:flex;align-items:center;gap:6px}
+.pf-logo-dot{width:8px;height:8px;background:#3B82F6;border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.7}}
+.pf-nav-links{display:flex;gap:28px;list-style:none}
+.pf-nav-links a{font-size:13px;font-weight:500;color:#64748B;text-decoration:none;transition:color 0.2s}
+.pf-nav-links a:hover{color:#F8FAFC}
+.pf-hero{padding:80px 32px 64px;max-width:780px;margin:0 auto}
+.pf-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3B82F6;margin-bottom:24px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);padding:6px 14px;border-radius:20px}
+.pf-eyebrow-dot{width:6px;height:6px;background:#3B82F6;border-radius:50%;animation:pulse 1.5s infinite}
+.pf-h1{font-family:'Inter',sans-serif;font-size:clamp(38px,7vw,62px);font-weight:900;letter-spacing:-2.5px;line-height:1.0;margin-bottom:6px;color:#F8FAFC;display:flex;align-items:center}
+.pf-cursor{display:inline-block;width:3px;height:0.85em;background:#3B82F6;margin-left:6px;vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.pf-h1-bubble{font-family:'Fredoka One',cursive;font-size:clamp(52px,9vw,80px);font-weight:400;letter-spacing:3px;line-height:1.1;display:inline-block;color:#60A5FA;-webkit-text-stroke:3px #1D4ED8;paint-order:stroke fill;filter:drop-shadow(4px 5px 0px #1E3A8A);margin-bottom:28px}
+.pf-desc{font-size:16px;color:#64748B;max-width:500px;line-height:1.8;margin-bottom:40px}
+.pf-desc em{color:#94A3B8;font-style:normal;font-weight:500}
+.pf-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.btn-p{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;background:#2563EB;color:#F8FAFC;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:background 0.2s,transform 0.15s}
+.btn-p:hover{background:#3B82F6;transform:translateY(-1px)}
+.btn-g{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;background:transparent;color:#94A3B8;border:1px solid rgba(255,255,255,0.12);border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-g:hover{border-color:#3B82F6;color:#F8FAFC}
+.pf-marquee-wrap{overflow:hidden;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);background:#0D1220;padding:14px 0}
+.pf-marquee{display:flex;white-space:nowrap;animation:marquee 22s linear infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.pf-marquee-item{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1E3A5F;padding:0 28px;display:inline-flex;align-items:center;gap:14px}
+.pf-marquee-item span{color:#2563EB;font-size:16px}
+.pf-section{padding:72px 32px;max-width:780px;margin:0 auto}
+.pf-divider{border:none;border-top:1px solid rgba(255,255,255,0.06)}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#3B82F6;margin-bottom:44px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.06)}
+.proj-feat{background:#0D1220;border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:40px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;position:relative;overflow:hidden;transition:border-color 0.25s}
+.proj-feat:hover{border-color:rgba(59,130,246,0.4)}
+.proj-feat::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(37,99,235,0.08) 0%,transparent 70%);pointer-events:none}
+.proj-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#3B82F6;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);padding:4px 12px;border-radius:4px;margin-bottom:16px}
+.proj-num{font-size:80px;font-weight:900;letter-spacing:-4px;color:rgba(255,255,255,0.03);position:absolute;top:16px;right:24px;line-height:1;pointer-events:none}
+.proj-title{font-size:26px;font-weight:900;letter-spacing:-0.8px;line-height:1.1;margin-bottom:12px;color:#F8FAFC}
+.proj-desc{font-size:13px;color:#64748B;line-height:1.75;margin-bottom:20px}
+.proj-meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta-pill{font-size:11px;font-weight:500;color:#475569;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:4px 10px;border-radius:20px}
+.proj-visual{border-radius:12px;height:200px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;overflow:hidden}
+.proj-visual-blue{background:#0F1E3D;border:1px solid rgba(59,130,246,0.15)}
+.proj-visual-blue::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(59,130,246,0.03) 20px,rgba(59,130,246,0.03) 40px)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.proj-card{background:#0D1220;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s;cursor:pointer}
+.proj-card:hover{border-color:rgba(59,130,246,0.35);transform:translateY(-3px)}
+.card-num{font-size:56px;font-weight:900;color:rgba(255,255,255,0.025);position:absolute;bottom:-8px;right:12px;line-height:1;letter-spacing:-3px}
+.card-icon{width:42px;height:42px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:800;letter-spacing:-0.3px;color:#F8FAFC;margin-bottom:8px}
+.card-desc{font-size:12px;color:#64748B;line-height:1.7;margin-bottom:14px}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap}
+.card-tag{font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#334155;background:rgba(255,255,255,0.04);padding:3px 8px;border-radius:4px}
+.proj-card-wip{background:#0D1220;border:1.5px dashed rgba(250,204,21,0.25);border-radius:14px;padding:28px;position:relative;overflow:hidden;cursor:default}
+.wip-tape{position:absolute;top:14px;right:-10px;background:#FBBF24;color:#1C1400;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 20px 3px 10px;transform:rotate(2deg);box-shadow:0 2px 6px rgba(0,0,0,0.4)}
+.wip-icon{width:42px;height:42px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.wip-title{font-size:15px;font-weight:800;letter-spacing:-0.3px;color:#F8FAFC;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.wip-badge{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(251,191,36,0.1);color:#FBBF24;border:1px solid rgba(251,191,36,0.2);padding:2px 7px;border-radius:4px}
+.wip-desc{font-size:12px;color:#64748B;line-height:1.7;margin-bottom:14px}
+.wip-progress-wrap{margin-top:4px}
+.wip-progress-label{display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#475569;margin-bottom:6px}
+.wip-progress-label span{color:#FBBF24}
+.wip-bar-bg{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
+.wip-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#D97706,#FBBF24);position:relative}
+.wip-bar-fill::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:8px;height:8px;background:#FBBF24;border-radius:50%;box-shadow:0 0 6px rgba(251,191,36,0.6)}
+.wip-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.wip-tag{font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#334155;background:rgba(255,255,255,0.04);padding:3px 8px;border-radius:4px}
+.about-intro{font-size:26px;font-weight:800;letter-spacing:-0.8px;line-height:1.3;color:#F8FAFC;margin-bottom:32px}
+.about-intro em{color:#3B82F6;font-style:normal}
+.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.about-text{font-size:14px;color:#64748B;line-height:1.85}
+.about-text p{margin-bottom:14px}
+.about-text strong{color:#94A3B8;font-weight:600}
+.skill-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.skill-name{font-size:12px;font-weight:600;color:#64748B;min-width:128px}
+.skill-bg{flex:1;height:3px;background:rgba(255,255,255,0.06);border-radius:2px}
+.skill-fill{height:100%;background:#2563EB;border-radius:2px}
+.fun-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:48px}
+.fun-fact{background:#0D1220;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:20px;text-align:center;position:relative}
+.fun-fact-icon{font-size:28px;margin-bottom:8px}
+.fun-fact-text{font-size:12px;color:#64748B;line-height:1.6}
+.fun-fact-text strong{color:#94A3B8;display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.egg{cursor:pointer}
+.egg-trigger{position:absolute;bottom:10px;left:10px;width:14px;height:14px;opacity:0.1;transition:opacity 0.3s;font-size:11px;line-height:14px;text-align:center;user-select:none}
+.egg:hover .egg-trigger{opacity:0.4}
+.egg-popup{position:absolute;bottom:calc(100% + 8px);left:0;background:#0E1A0A;border:1px solid #4D8B31;border-radius:10px;padding:14px 16px;width:230px;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity 0.2s,transform 0.2s;z-index:20;text-align:left}
+.egg-popup.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.egg-popup-title{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#63C748;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.egg-popup-class{font-size:11px;color:#C7E8BD;font-weight:600;margin-bottom:6px}
+.egg-popup-text{font-size:11px;color:#6B9960;line-height:1.65}
+.egg-popup-text em{color:#A8D891;font-style:normal}
+.egg-popup::before{content:'';position:absolute;bottom:-6px;left:14px;width:10px;height:10px;background:#0E1A0A;border-right:1px solid #4D8B31;border-bottom:1px solid #4D8B31;transform:rotate(45deg)}
+.contact-box{background:#0D1220;border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+.contact-box::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:200px;background:radial-gradient(ellipse,rgba(37,99,235,0.1) 0%,transparent 70%);pointer-events:none}
+.contact-title{font-size:40px;font-weight:900;letter-spacing:-1.5px;margin-bottom:8px;color:#F8FAFC;position:relative}
+.contact-sub{font-size:14px;color:#64748B;margin-bottom:32px;position:relative}
+.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.pf-footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 32px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#334155}
+.pf-footer-right{display:flex;gap:16px}
+.pf-footer a{color:#334155;text-decoration:none;font-weight:500}
+.pf-footer a:hover{color:#64748B}
+@media(max-width:600px){
+  .proj-feat{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .about-cols{grid-template-columns:1fr}
+  .fun-facts{grid-template-columns:1fr}
+  .proj-visual{display:none}
+  .egg-popup{left:0;right:0;width:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="pf-nav">
+  <div class="pf-logo">RN<div class="pf-logo-dot"></div></div>
+  <ul class="pf-nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="pf-hero">
+  <div class="pf-eyebrow"><span class="pf-eyebrow-dot"></span> Available for work · Stockholm</div>
+  <div class="pf-h1">I design things<span class="pf-cursor"></span></div>
+  <div class="pf-h1-bubble">people love.</div>
+  <p class="pf-desc">UX &amp; Product Designer with <em>6+ years</em> across startups, public sector and freelance. My secret weapon? A background in social work — I actually listen before I design.</p>
+  <div class="pf-cta">
+    <a href="#work" class="btn-p">See my work ↓</a>
+    <a href="#contact" class="btn-g">Say hello →</a>
+  </div>
+</section>
+
+<div class="pf-marquee-wrap">
+  <div class="pf-marquee">
+    <span class="pf-marquee-item">UX Design <span>·</span></span>
+    <span class="pf-marquee-item">User Research <span>·</span></span>
+    <span class="pf-marquee-item">Figma <span>·</span></span>
+    <span class="pf-marquee-item">Product Thinking <span>·</span></span>
+    <span class="pf-marquee-item">Service Design <span>·</span></span>
+    <span class="pf-marquee-item">Accessibility <span>·</span></span>
+    <span class="pf-marquee-item">HTML / CSS / JS <span>·</span></span>
+    <span class="pf-marquee-item">Prototyping <span>·</span></span>
+    <span class="pf-marquee-item">UX Design <span>·</span></span>
+    <span class="pf-marquee-item">User Research <span>·</span></span>
+    <span class="pf-marquee-item">Figma <span>·</span></span>
+    <span class="pf-marquee-item">Product Thinking <span>·</span></span>
+    <span class="pf-marquee-item">Service Design <span>·</span></span>
+    <span class="pf-marquee-item">Accessibility <span>·</span></span>
+    <span class="pf-marquee-item">HTML / CSS / JS <span>·</span></span>
+    <span class="pf-marquee-item">Prototyping <span>·</span></span>
+  </div>
+</div>
+
+<hr class="pf-divider">
+
+<section class="pf-section" id="work">
+  <div class="sec-label">Selected work</div>
+
+  <div class="proj-feat">
+    <div class="proj-num">01</div>
+    <div>
+      <div class="proj-tag">Featured · Started 2023</div>
+      <h2 class="proj-title">Lagafors Robot UI</h2>
+      <p class="proj-desc">Operator interface for an industrial cleaning robot. Close collaboration with hardware engineers and end-user testing on real factory floors.</p>
+      <div class="proj-meta">
+        <span class="meta-pill">Industrial UX</span>
+        <span class="meta-pill">Interface Design</span>
+        <span class="meta-pill">Figma</span>
+      </div>
+    </div>
+    <div class="proj-visual proj-visual-blue">🤖</div>
+  </div>
+
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="card-num">02</div>
+      <div class="card-icon">🎙️</div>
+      <h3 class="card-title">Voysify</h3>
+      <p class="card-desc">User research and UX for an early voice/audio startup. Onboarding flows and the core listening experience.</p>
+      <div class="card-tags"><span class="card-tag">Voice UI</span><span class="card-tag">Started 2020</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="card-num">03</div>
+      <div class="card-icon">🏛️</div>
+      <h3 class="card-title">Vallentuna Social Services</h3>
+      <p class="card-desc">First UX designer in the organisation. Redesigned citizen-facing and internal tools for the social services department.</p>
+      <div class="card-tags"><span class="card-tag">Public Sector</span><span class="card-tag">Started 2022</span></div>
+    </div>
+    <div class="proj-card-wip">
+      <div class="wip-tape">Under construction</div>
+      <div class="wip-icon">🎓</div>
+      <div class="wip-title">Career guidance platform <span class="wip-badge">WIP</span></div>
+      <p class="wip-desc">Connecting Swedish students with study and career counsellors. Full case study on research, design process and outcomes — coming soon.</p>
+      <div class="wip-progress-wrap">
+        <div class="wip-progress-label"><span>Case study</span><span>60%</span></div>
+        <div class="wip-bar-bg"><div class="wip-bar-fill" style="width:60%"></div></div>
+      </div>
+      <div class="wip-tags"><span class="wip-tag">Started 2023</span><span class="wip-tag">Coming soon</span></div>
+    </div>
+    <div class="proj-card-wip">
+      <div class="wip-tape">Under construction</div>
+      <div class="wip-icon">♿</div>
+      <div class="wip-title">Accessible Recipe Site <span class="wip-badge">WIP</span></div>
+      <p class="wip-desc">Accessibility as a design foundation, not a checklist. Built for users within LSS care — full case study incoming.</p>
+      <div class="wip-progress-wrap">
+        <div class="wip-progress-label"><span>Case study</span><span>40%</span></div>
+        <div class="wip-bar-bg"><div class="wip-bar-fill" style="width:40%"></div></div>
+      </div>
+      <div class="wip-tags"><span class="wip-tag">Started 2023</span><span class="wip-tag">Coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="pf-divider">
+
+<section class="pf-section" id="about">
+  <div class="sec-label">About me</div>
+  <p class="about-intro">I'm a designer who <em>actually builds</em> — and a social worker who learned to listen first.</p>
+  <div class="about-cols">
+    <div class="about-text">
+      <p>Based in Stockholm. BSc in <strong>Informatics (Digital Design & Innovation)</strong> from Halmstad University, plus years of hands-on experience shipping real products.</p>
+      <p>Before design, I worked directly with people in tough situations — young people, families, complex needs. That shaped how I think about users: not as personas, but as actual humans with actual lives.</p>
+      <p>I work end-to-end. Discovery, research, wireframes, Figma prototypes, and code. I get most excited when a design problem turns out to be a people problem in disguise.</p>
+    </div>
+    <div>
+      <div class="skill-row"><span class="skill-name">Figma & Prototyping</span><div class="skill-bg"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">User Research</span><div class="skill-bg"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Product Design</span><div class="skill-bg"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Service Design</span><div class="skill-bg"><div class="skill-fill" style="width:82%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">HTML / CSS / JS</span><div class="skill-bg"><div class="skill-fill" style="width:78%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">ASP.NET / C#</span><div class="skill-bg"><div class="skill-fill" style="width:55%"></div></div></div>
+    </div>
+  </div>
+  <div class="fun-facts">
+    <div class="fun-fact">
+      <div class="fun-fact-icon">🎣</div>
+      <div class="fun-fact-text"><strong>Passion for fishing</strong>Slows me down enough to think clearly. Good UX trick too.</div>
+    </div>
+    <div class="fun-fact">
+      <div class="fun-fact-icon">🧠</div>
+      <div class="fun-fact-text"><strong>Social work background</strong>Trained in motivational interviewing — basically user research for real life.</div>
+    </div>
+    <div class="fun-fact egg" id="eggCard">
+      <div class="fun-fact-icon">⚡</div>
+      <div class="fun-fact-text"><strong>Currently exploring</strong>IT security, CompTIA certs, and what makes digital systems resilient.</div>
+      <div class="egg-trigger" id="eggTrigger">🌿</div>
+      <div class="egg-popup" id="eggPopup">
+        <div class="egg-popup-title">🌿 You found a secret!</div>
+        <div class="egg-popup-class">Night Elf Druid — Restoration</div>
+        <div class="egg-popup-text">Realm: <em>Outland EU</em>. Keeping the raid alive since TBC. While others chased threat, I chased HoT uptime. Same energy as UX — nobody notices when it's working perfectly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="pf-divider">
+
+<section class="pf-section" id="contact">
+  <div class="contact-box">
+    <h2 class="contact-title">Let's build something.</h2>
+    <p class="contact-sub">Open to full-time product design roles and freelance projects. Based in Stockholm, work everywhere.</p>
+    <div class="contact-links">
+      <a href="mailto:rubennordell@live.se" class="btn-p">rubennordell@live.se</a>
+      <a href="https://www.linkedin.com/in/rubennordell" class="btn-g">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pf-footer">
+  <span>© 2025 Ruben Nordell</span>
+  <div class="pf-footer-right">
+    <a href="mailto:rubennordell@live.se">Email</a>
+    <a href="https://www.linkedin.com/in/rubennordell">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+const trigger = document.getElementById('eggTrigger');
+const popup = document.getElementById('eggPopup');
+let open = false;
+trigger.addEventListener('click', function(e){
+  e.stopPropagation();
+  open = !open;
+  popup.classList.toggle('show', open);
+});
+document.addEventListener('click', function(){
+  open = false;
+  popup.classList.remove('show');
+});
+</script>
+
+</body>
+</html>
